@@ -80,6 +80,12 @@ public class ParameterService {
             } catch (NumberFormatException e) {
                 errors.add(String.format("Parameter %s (%s) could not be parsed as integer (value: %s)", parameter.getName(), parameter.getId(), value));
             }
+        } else if (parameter.getParameterType() == Parameter.ParameterType.DOUBLE) {
+            try {
+                Double.parseDouble(value);
+            } catch (NullPointerException | NumberFormatException e) {
+                errors.add(String.format("Parameter %s (%s) could not be parsed as double (value: %s)", parameter.getName(), parameter.getId(), value));
+            }
         }
     }
 

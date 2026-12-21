@@ -49,4 +49,4 @@ runner:
     test1: true
     test2: 42
     test3: HelloWorld
-
+    test4: 0.5
