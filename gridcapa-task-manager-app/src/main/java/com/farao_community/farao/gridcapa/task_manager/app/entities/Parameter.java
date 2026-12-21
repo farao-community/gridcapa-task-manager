@@ -37,7 +37,7 @@ public class Parameter implements Serializable {
     private String parameterValue;
 
     public enum ParameterType {
-        INT, STRING, BOOLEAN
+        INT, STRING, BOOLEAN, DOUBLE
     }
 
     public String getId() {

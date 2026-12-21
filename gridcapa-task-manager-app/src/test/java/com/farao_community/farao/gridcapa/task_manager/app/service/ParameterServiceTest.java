@@ -110,4 +110,47 @@ class ParameterServiceTest {
             .isNotNull()
             .isEmpty();
     }
+
+    @Test
+    void setParameterValueDoubleTest() {
+
+        String id = "test4";
+        Parameter parameter = new Parameter();
+        parameter.setId(id);
+        parameter.setParameterType(Parameter.ParameterType.DOUBLE);
+        final String value = "0.5";
+        parameter.setParameterValue(value);
+        Mockito.when(parameterRepository.findById(id)).thenReturn(Optional.of(parameter));
+
+        Mockito.when(parameterRepository.saveAll(Mockito.anyList())).thenReturn(List.of(parameter));
+
+        List<ParameterDto> parameterDtos = List.of(new ParameterDto(parameter.getId(), parameter.getName(), 1, parameter.getParameterValue(), null, 2, parameter.getParameterValue(), parameter.getParameterValue()));
+        List<ParameterDto> parameterDto = parameterService.setParameterValues(parameterDtos);
+
+        Assertions.assertThat(parameterDto)
+                .isNotNull()
+                .isNotEmpty()
+                .element(0)
+                .hasFieldOrPropertyWithValue("id", id)
+                .hasFieldOrPropertyWithValue("value", value);
+    }
+
+    @Test
+    void setParameterValueDoubleKOTest() {
+
+        String id = "test4";
+        Parameter parameter = new Parameter();
+        parameter.setId(id);
+        parameter.setParameterType(Parameter.ParameterType.DOUBLE);
+        final String value = "alpha";
+        parameter.setParameterValue(value);
+        Mockito.when(parameterRepository.findById(id)).thenReturn(Optional.of(parameter));
+
+        Mockito.when(parameterRepository.saveAll(Mockito.anyList())).thenReturn(List.of(parameter));
+
+        List<ParameterDto> parameterDtos = List.of(new ParameterDto(parameter.getId(), parameter.getName(), 1, parameter.getParameterValue(), null, 2, parameter.getParameterValue(), parameter.getParameterValue()));
+
+        Assertions.assertThatExceptionOfType(TaskManagerException.class)
+                .isThrownBy(() -> parameterService.setParameterValues(parameterDtos));
+    }
 }
